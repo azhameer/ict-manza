@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#060B18"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="145" fill="none" stroke="url(#accent)" stroke-width="2" stroke-dasharray="10 12" opacity="0.45"/>
+  <circle cx="200" cy="200" r="118" fill="#0F172A" stroke="url(#accent)" stroke-width="2.5" opacity="0.9"/>
+  <!-- Stylized Hoodie Character: zameer (2024 Pioneer) -->
+  <path d="M108 355 C118 278, 154 252, 200 252 C246 252, 282 278, 292 355 Z" fill="#131F3A" stroke="#38BDF8" stroke-width="2" opacity="0.95"/>
+  <path d="M168 258 L200 295 L232 258" fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="200" cy="178" r="56" fill="#0B1328" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Headphones -->
+  <path d="M139 178 C139 128, 261 128, 261 178" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+  <rect x="128" y="164" width="22" height="46" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+  <rect x="250" y="164" width="22" height="46" rx="11" fill="#0F172A" stroke="#6366F1" stroke-width="3"/>
+  <!-- Minimalist Visor / Face -->
+  <rect x="162" y="165" width="76" height="24" rx="12" fill="url(#accent)" opacity="0.92" filter="url(#glow)"/>
+  <circle cx="182" cy="177" r="4" fill="#060B18"/>
+  <circle cx="218" cy="177" r="4" fill="#060B18"/>
+  <text x="200" y="340" text-anchor="middle" fill="#38BDF8" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" letter-spacing="3">2024</text>
+</svg>

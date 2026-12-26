@@ -1,0 +1,239 @@
+/* ============================================================================
+   ICT MANZA — Admin CMS Panel Stylesheet
+   ============================================================================ */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-main);
+}
+
+.admin-sidebar {
+  width: 272px;
+  background: linear-gradient(180deg, #0F172A 0%, #070C1A 100%);
+  border-right: 1px solid var(--border-subtle);
+  padding: 1.3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 120;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.3rem 0.35rem 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.2rem;
+}
+
+.admin-brand strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.admin-brand small {
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.admin-section-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--primary);
+  padding: 0 0.75rem;
+  margin: 0.9rem 0 0.45rem;
+}
+
+.admin-section-label.secondary {
+  color: #A5B4FC;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.admin-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.admin-nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.admin-nav-link.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.25));
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.admin-main {
+  flex: 1;
+  margin-left: 272px;
+  padding: clamp(1.35rem, 2.8vw, 2.35rem);
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-topbar h1 {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+}
+
+.admin-topbar p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.admin-panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.admin-panel-card h2 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.admin-thumb {
+  width: 56px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+.admin-thumb.round {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.admin-actions-inline {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn-danger-soft {
+  background: rgba(244, 63, 94, 0.14);
+  color: #FDA4AF;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.btn-danger-soft:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+}
+
+.placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.placeholder-module {
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.placeholder-module h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #E2E8F0;
+  margin-bottom: 0.35rem;
+}
+
+.placeholder-module p {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .admin-main {
+    margin-left: 0;
+  }
+
+  .placeholder-grid {
+    grid-template-columns: 1fr;
+  }
+}
