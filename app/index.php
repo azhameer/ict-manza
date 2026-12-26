@@ -15,6 +15,17 @@ foreach ($tugasList as $t) {
         $doneCount++;
     }
 }
+$recentTugas = $tugasList;
+usort($recentTugas, static function (array $a, array $b): int {
+    $aDone = !empty($a['submission']) ? 1 : 0;
+    $bDone = !empty($b['submission']) ? 1 : 0;
+    if ($aDone !== $bDone) {
+        return $aDone <=> $bDone; // yang belum selesai tampil lebih dulu
+    }
+    return ((int) ($b['id'] ?? 0)) <=> ((int) ($a['id'] ?? 0));
+});
+$recentTugas = array_slice($recentTugas, 0, 6);
+$allTugasDone = ($tugasCount > 0 && $doneCount >= $tugasCount);
 
 $announcements = ict_get_announcements((string) ($currentUser['role'] ?? 'member'), 5, true);
 $myIzinList = [];
@@ -116,20 +127,59 @@ require __DIR__ . '/includes/header.php';
     </div>
   </article>
 
-  <article class="bento-service-card indigo">
-    <div class="bento-service-media">
-      <img src="../assets/img/mascot-ambulance.jpg" alt="Ilustrasi perizinan sakit dan acara">
-    </div>
-    <div class="bento-service-body">
-      <div class="section-eyebrow" style="color:#A5B4FC;">FORMULIR PERIZINAN</div>
-      <h2>Sakit Dan<br>Ada Acara?</h2>
-      <p>
-        Jangan khawatir, kami menyediakan formulir perizinan agar Anda tetap mendapatkan izin resmi dari kami dan tidak dianggap alfa.
-      </p>
-      <button type="button" class="btn btn-primary btn-sm" data-open-modal="modalIzin">
-        <span>Izin Sekarang</span>
+  <article class="bento-service-card indigo tugas-terbaru-card">
+    <div class="bento-service-body" style="width:100%;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+        <div class="section-eyebrow" style="color:#A5B4FC;margin-bottom:0;">TUGAS TERBARU</div>
+        <span class="chip chip-secondary"><?= $doneCount ?>/<?= $tugasCount ?> Selesai</span>
+      </div>
+
+      <?php if (empty($recentTugas)): ?>
+        <div style="padding:1.15rem 0;">
+          <h2 style="margin-bottom:0.35rem;">Tidak Ada Tugas Tersisa!</h2>
+          <p style="margin-bottom:1rem;">
+            Mantap! Jika tidak ada tugas di sini, berarti kamu termasuk anak yang rajin dan disiplin. Pertahankan semangat belajarmu!
+          </p>
+        </div>
+      <?php else: ?>
+        <?php if ($allTugasDone): ?>
+          <div class="tugas-all-done-note">
+            <i class="bx bx-badge-check" aria-hidden="true"></i>
+            <span>Mantap! Jika tidak ada tugas tersisa di sini, kamu termasuk anak rajin!</span>
+          </div>
+        <?php endif; ?>
+
+        <ul class="home-tugas-list" aria-label="Daftar Tugas Terbaru">
+          <?php foreach ($recentTugas as $rt): ?>
+            <?php
+            $isSub = !empty($rt['submission']);
+            $subStatus = $isSub ? (string) ($rt['submission']['status'] ?? 'Selesai') : '';
+            ?>
+            <li>
+              <a href="tugas.php" class="home-tugas-item <?= $isSub ? 'is-done' : '' ?>">
+                <span class="home-tugas-check" aria-hidden="true">
+                  <i class="bx <?= $isSub ? 'bx-check' : 'bx-time-five' ?>"></i>
+                </span>
+                <span class="home-tugas-text">
+                  <strong><?= e($rt['title']) ?></strong>
+                  <small>
+                    <?= e($rt['category'] ?? '') ?>
+                    <?php if (!empty($rt['due_date'])): ?>
+                      • Batas <?= e(ict_format_date_id($rt['due_date'])) ?>
+                    <?php endif; ?>
+                  </small>
+                </span>
+                <span class="home-tugas-status"><?= $isSub ? e($subStatus) : 'Belum' ?></span>
+              </a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+
+      <a href="tugas.php" class="btn btn-primary btn-sm" style="margin-top:0.9rem;">
+        <span>Lihat Semua Tugas</span>
         <?= ict_icon('arrow-right', 16) ?>
-      </button>
+      </a>
     </div>
   </article>
 </section>

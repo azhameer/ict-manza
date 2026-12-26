@@ -2216,3 +2216,131 @@
   transform: scale(1.06);
   color: #FFFFFF;
 }
+
+
+/* ============================================================================
+   List Tugas Terbaru di Beranda (Selesai = Abu-abu)
+   ============================================================================ */
+.bento-service-card.tugas-terbaru-card {
+  display: block;
+}
+
+.tugas-all-done-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  margin: 0.45rem 0 0.7rem;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6EE7B7;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.home-tugas-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  max-height: 225px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.home-tugas-item {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.62rem 0.82rem;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(99, 102, 241, 0.26);
+  color: var(--text-primary);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.home-tugas-item:hover {
+  transform: translateX(2px);
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(15, 23, 42, 0.94);
+}
+
+.home-tugas-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(99, 102, 241, 0.22);
+  color: #A5B4FC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.home-tugas-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-tugas-text strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-tugas-text small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-tugas-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #FCD34D;
+  flex-shrink: 0;
+}
+
+/* State Selesai: diwarnai abu-abu */
+.home-tugas-item.is-done {
+  background: rgba(71, 85, 105, 0.24);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #94A3B8;
+}
+
+.home-tugas-item.is-done:hover {
+  background: rgba(71, 85, 105, 0.34);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.home-tugas-item.is-done .home-tugas-check {
+  background: rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+}
+
+.home-tugas-item.is-done .home-tugas-text strong {
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+
+.home-tugas-item.is-done .home-tugas-text small {
+  color: #64748B;
+}
+
+.home-tugas-item.is-done .home-tugas-status {
+  background: rgba(148, 163, 184, 0.2);
+  color: #CBD5E1;
+}
